@@ -945,3 +945,42 @@ if (finePointer) {
     }
 
 })();
+
+const reducePageMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll("a[href]").forEach((link) => {
+
+    link.addEventListener("click", (e) => {
+
+        const url = new URL(link.href, location.href);
+
+        // Let the browser handle new tabs, downloads, other sites, etc.
+        if (
+            reducePageMotion ||
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+            link.target === "_blank" ||
+            link.hasAttribute("download") ||
+            url.origin !== location.origin
+        ) return;
+
+        // Same page (like "#about" or "#"): just scroll, no fade.
+        if (url.pathname === location.pathname && url.search === location.search) return;
+
+        e.preventDefault();
+
+        document.body.classList.add("page-leaving");
+
+        setTimeout(() => { location.href = url.href; }, 250);
+
+    });
+
+});
+
+// Coming back with the Back button: the page can be restored mid-fade, so show it again.
+window.addEventListener("pageshow", (e) => {
+
+    if (e.persisted) document.body.classList.remove("page-leaving");
+
+});

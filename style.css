@@ -2203,3 +2203,22 @@ nav.scrolled {
     .portfolio-card:hover img { transform: none; }
 
 }
+
+body {
+    animation: page-in .6s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+body.page-leaving {
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+@keyframes page-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+    body.page-leaving { transition: none; }
+}

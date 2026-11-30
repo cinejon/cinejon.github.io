@@ -785,3 +785,16 @@ body { background: var(--page); }
     .lightbox-next { right: 4px; }
 
 }
+
+.photo-hero .hero-content {
+    animation: hero-rise .9s .1s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+@keyframes hero-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-hero .hero-content { animation: none; }
+}
