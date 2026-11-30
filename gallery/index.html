@@ -9,6 +9,10 @@
 
     <title>Gallery | Jon Aldrich Laredo</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap">
+
     <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="gallery.css">
 
@@ -23,7 +27,8 @@
     <button
         class="hamburger"
         id="hamburger"
-        aria-label="Open navigation">
+        aria-label="Open navigation"
+        aria-expanded="false">
 
         <span></span>
         <span></span>
@@ -485,11 +490,11 @@
 
 <div class="lightbox" id="lightbox">
 
-    <button class="lightbox-prev">&#10094;</button>
+    <button class="lightbox-prev" aria-label="Previous photo">&#10094;</button>
 
     <img class="lightbox-image" id="lightbox-image" alt="">
 
-    <button class="lightbox-next">&#10095;</button>
+    <button class="lightbox-next" aria-label="Next photo">&#10095;</button>
 
     <span class="close-lightbox">&times;</span>
 
@@ -504,15 +509,6 @@
 </div>
 
 <script src="../script.js"></script>
-
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css">
-
-<script
-    type="module"
-    src="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js">
-</script>
 
 <script src="gallery.js"></script>
 

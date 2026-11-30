@@ -79,9 +79,6 @@ const nextBtn = document.querySelector(".lightbox-next");
 const featuredImages = document.querySelectorAll(".featured-image");
 const galleryImages = document.querySelectorAll(".gallery-item img");
 
-console.log(galleryImages);
-console.log(galleryImages.length);
-
 let currentImage = 0;
 let currentCollection = galleryImages;
 
@@ -345,3 +342,33 @@ window.addEventListener("mouseup", function(){
     }
 
 });
+// ===== Swipe between photos on touch screens =====
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+lightbox.addEventListener("touchstart", (e) => {
+
+    if (e.touches.length !== 1) return;
+
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+
+}, { passive: true });
+
+lightbox.addEventListener("touchend", (e) => {
+
+    if (scale > 1) return;   // zoomed in: let the photo pan instead
+
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+
+    // A clear sideways swipe (not a scroll or a tap).
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+
+        if (dx < 0) nextBtn.click();
+        else prevBtn.click();
+
+    }
+
+}, { passive: true });

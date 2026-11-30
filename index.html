@@ -6,11 +6,22 @@
 
     <title>Jon Aldrich Laredo</title>
 
+    <!-- Start downloading the hero photo right away (it's a CSS background, so the browser would otherwise find it late). -->
+    <link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+
+    <!-- Font: connect early, load without blocking the page. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap">
+
     <link rel="stylesheet" href="style.css">
 
+    <!-- Icons are only used by the social dock, so load them without holding up the page. -->
     <link
-rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        media="print"
+        onload="this.media='all'">
 </head>
 
 <body>
@@ -27,6 +38,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 </div>
 
+    <!-- Ambient blue motion background -->
+    <canvas id="flow-bg" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <nav>
 
     <h2>JON ALDRICH LAREDO</h2>
@@ -34,7 +49,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <button
         class="hamburger"
         id="hamburger"
-        aria-label="Open navigation">
+        aria-label="Open navigation"
+        aria-expanded="false">
 
         <span></span>
         <span></span>
@@ -74,6 +90,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     </a>
 
 </div>
+
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
 
     <div class="scroll-indicator" aria-hidden="true">
     <span></span>
@@ -117,12 +136,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
             <img
     src="images/gas-before.png"
     class="comparison-img before-img"
+    loading="lazy"
+    decoding="async"
     alt="Before Color Grade"
     draggable="false">
 
             <img
     src="images/gas-after.png"
     class="comparison-img after-img"
+    loading="lazy"
+    decoding="async"
     alt="After Color Grade"
     draggable="false">
 
@@ -161,12 +184,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
             <img
                 src="images/coffee-before.png"
                 class="comparison-img before-img"
+    loading="lazy"
+    decoding="async"
                 alt="Before Color Grade"
                 draggable="false">
 
             <img
                 src="images/coffee-after.png"
                 class="comparison-img after-img"
+    loading="lazy"
+    decoding="async"
                 alt="After Color Grade"
                 draggable="false">
 
@@ -206,12 +233,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         <img
             src="images/riverside-before.jpg"
             class="comparison-img before-img"
+    loading="lazy"
+    decoding="async"
             alt="Before Color Grade"
             draggable="false">
 
         <img
             src="images/riverside-after.jpg"
             class="comparison-img after-img"
+    loading="lazy"
+    decoding="async"
             alt="After Color Grade"
             draggable="false">
 
@@ -259,14 +290,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     src="images/thumbs/photo2.jpg"
     class="slide"
     alt="Photography"
-    loading="eager"
+    loading="lazy"
     decoding="async">
 
 <img
     src="images/thumbs/photo3.jpg"
     class="slide"
     alt="Photography"
-    loading="eager"
+    loading="lazy"
     decoding="async">
 
 </div>
@@ -345,31 +376,27 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 </footer>
 
-</footer>
-
 <div class="social-dock">
 
-    <a href="https://www.instagram.com/yasuicji" class="social-icon instagram" target="_blank">
+    <a href="https://www.instagram.com/yasuicji" class="social-icon instagram" target="_blank" rel="noopener" aria-label="Instagram">
         <i class="fa-brands fa-instagram"></i>
     </a>
 
-    <a href="https://www.tiktok.com/@yasuicji" class="social-icon tiktok" target="_blank">
+    <a href="https://www.tiktok.com/@yasuicji" class="social-icon tiktok" target="_blank" rel="noopener" aria-label="TikTok">
         <i class="fa-brands fa-tiktok"></i>
     </a>
 
-    <a href="https://www.youtube.com/@yasuicji" class="social-icon youtube" target="_blank">
+    <a href="https://www.youtube.com/@yasuicji" class="social-icon youtube" target="_blank" rel="noopener" aria-label="YouTube">
         <i class="fa-brands fa-youtube"></i>
     </a>
 
-    <button class="social-toggle">
+    <button class="social-toggle" aria-label="Show social links">
 
         <i class="fa-solid fa-share-nodes"></i>
 
     </button>
 
 </div>
-
-<script src="script.js"></script>
 
 <script src="script.js"></script>
 

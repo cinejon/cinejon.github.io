@@ -1,5 +1,4 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap');
+/* Montserrat is loaded with <link> tags in the HTML (faster than @import). */
 
 *{
     margin:0;
@@ -183,12 +182,7 @@ nav h2{
 
     animation:heroZoom 30s ease-in-out forwards;
 
-    transform:
-    translate(
-        0,
-        var(--hero-offset,0)
-    )
-    scale(1);
+    translate: 0 var(--hero-offset, 0px);
 
     will-change: transform;
 
@@ -341,14 +335,6 @@ rgba(17,18,20,.82) 100%
 
 }
 
-.hero h1,
-.hero p,
-.hero h3,
-.button{
-
-    will-change: transform, opacity;
-
-}
 
 .button:hover{
 
@@ -1574,10 +1560,6 @@ footer {
         transform .8s ease,
         clip-path .9s cubic-bezier(.22,.61,.36,1);
 
-    will-change:
-        transform,
-        opacity,
-        clip-path;
 
 }
 
@@ -1854,4 +1836,370 @@ footer p { color: #f5f5f7; }
 }
 @media (max-width:768px) {
     nav ul { background: #fafafc; }
+}
+/* ========================================
+   WARM WHITE MOTION LAYER
+   Soft cream canvas with a living halftone
+   dot pattern and drifting organic shapes.
+======================================== */
+
+:root {
+    --page: #f3f0eb;        /* warm off-white */
+    --surface: #ebe7e0;     /* slightly deeper cream */
+    --ink: #2b2825;         /* warm charcoal, never pure black */
+    --muted: #77716a;       /* warm grey */
+    --accent: #8a7f73;      /* soft taupe */
+    --border: rgba(43,40,37,.10);
+}
+
+body { background: var(--page); color: var(--ink); }
+
+/* Sections become see-through so the halftone shows behind them. */
+.work,
+.portfolio-gateway,
+.about,
+.contact {
+    background: transparent;
+}
+
+section, footer { position: relative; }
+footer { z-index: 1; }
+
+/* ---------- Halftone canvas ---------- */
+
+#flow-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Thin reading-progress line at the top edge. */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 2000;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--scroll-progress, 0));
+    background: linear-gradient(90deg, rgba(43,40,37,.15), var(--ink));
+    pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+
+/* A soft warm light slowly moving across the photo. */
+.hero-light {
+    position: absolute;
+    inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 30% at 30% 40%, rgba(255,248,235,.45), transparent 70%),
+        radial-gradient(35% 25% at 72% 62%, rgba(255,244,228,.30), transparent 70%);
+    mix-blend-mode: soft-light;
+    animation: lightLeak 18s ease-in-out infinite alternate;
+}
+
+@keyframes lightLeak {
+    0%   { transform: translate(-6%, -3%) rotate(0deg); opacity: .7; }
+    50%  { opacity: 1; }
+    100% { transform: translate(6%, 4%) rotate(8deg); opacity: .8; }
+}
+
+/* Fades the photo into the cream page. */
+.hero-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 28vh;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(243,240,235,0), var(--page));
+}
+
+.scroll-indicator { z-index: 2; border-color: rgba(43,40,37,.35); }
+.scroll-indicator span { background: var(--ink); }
+
+/* Warm charcoal pill button. */
+.button {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--page);
+    box-shadow: 0 10px 28px rgba(43,40,37,.18);
+}
+
+.button:hover {
+    background: #3d3934;
+    border-color: #3d3934;
+    color: #ffffff;
+    box-shadow: 0 16px 40px rgba(43,40,37,.24);
+}
+
+.button:focus-visible { outline-color: var(--ink); }
+
+/* ---------- Typography ---------- */
+
+/* Titles with a slow, subtle sheen moving through them. */
+.work h2,
+.portfolio-gateway h2,
+.about h2,
+.contact h2 {
+    background: linear-gradient(
+        100deg,
+        var(--ink) 0%,
+        var(--ink) 40%,
+        #9a9087 50%,
+        var(--ink) 60%,
+        var(--ink) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: titleSheen 9s ease-in-out infinite alternate;
+}
+
+@keyframes titleSheen {
+    from { background-position: 100% 50%; }
+    to   { background-position: 0% 50%; }
+}
+
+.shimmer-title::before { mix-blend-mode: soft-light; }
+
+.work p,
+.about p,
+.contact p,
+.section-description { color: var(--muted); }
+
+.work .project-category,
+.section-label {
+    color: var(--accent);
+}
+
+.work .project-number {
+    color: rgba(43,40,37,.28);
+}
+
+.project-header span { color: var(--muted); }
+
+.section-heading { text-align: center; }
+
+.section-label {
+    font-size: 12px;
+    letter-spacing: 7px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.portfolio-gateway h2 {
+    font-size: 42px;
+    letter-spacing: 5px;
+    margin-bottom: 16px;
+}
+
+.section-description { font-size: 18px; }
+
+.contact p:last-child { color: var(--ink); }
+
+/* ---------- Surfaces ---------- */
+
+nav {
+    background: rgba(246,243,238,.68);
+    border-color: var(--border);
+    box-shadow: 0 8px 30px rgba(60,50,40,.06);
+}
+
+nav.scrolled {
+    background: rgba(246,243,238,.85);
+    border-bottom-color: var(--border);
+    box-shadow: 0 8px 30px rgba(60,50,40,.08);
+}
+
+nav ul li { color: #5d5852; }
+nav ul li:hover a { color: var(--ink); }
+nav a.active::after,
+.hamburger span { background: var(--ink); }
+
+/* Comparison frames sit on soft, warm shadows. */
+.comparison {
+    border-color: var(--border);
+    box-shadow: 0 30px 60px -35px rgba(60,50,40,.35);
+    transition: box-shadow .45s ease;
+}
+
+.project:hover .comparison {
+    box-shadow: 0 45px 90px -35px rgba(60,50,40,.45);
+}
+
+.slider-handle {
+    background: #fbf9f6;
+    box-shadow:
+        0 0 0 4px rgba(255,255,255,.35),
+        0 8px 25px rgba(0,0,0,.3);
+}
+
+.slider-handle span { color: var(--ink); }
+
+.portfolio-card {
+    box-shadow: 0 30px 60px -35px rgba(60,50,40,.4);
+}
+
+.portfolio-card:hover {
+    box-shadow: 0 45px 90px -35px rgba(60,50,40,.5);
+}
+
+/* Coming-soon card: warm charcoal with a soft light falling on it. */
+.film-overlay {
+    background:
+        radial-gradient(circle at 30% 0%, rgba(255,245,230,.16), transparent 55%),
+        linear-gradient(135deg, #3a3631, #2b2825, #1e1c1a);
+}
+
+.work::before {
+    background: radial-gradient(circle, rgba(255,253,248,.6), transparent 65%);
+}
+
+footer {
+    background: #2b2825;
+    border-top-color: rgba(255,255,255,.08);
+}
+
+footer p { color: #f3f0eb; }
+.footer-subtitle { color: #a39b92; }
+
+::selection { background: var(--ink); color: var(--page); }
+
+/* ---------- Intro ---------- */
+
+#loader { background: var(--page); }
+.loader-content h1 { color: var(--ink); }
+.loader-line { background: var(--ink); box-shadow: none; }
+
+/* Floating social dock in warm charcoal. */
+.social-icon,
+.social-toggle {
+    background: rgba(43,40,37,.88);
+    border-color: rgba(255,255,255,.10);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    nav ul { background: rgba(246,243,238,.97); }
+    .portfolio-gateway h2 { font-size: 32px; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-light,
+    .work h2,
+    .portfolio-gateway h2,
+    .about h2,
+    .contact h2 {
+        animation: none;
+    }
+}
+
+/* ========================================
+   PERFORMANCE & RESPONSIVENESS
+======================================== */
+
+/* No sideways wobble on phones from off-screen menus. */
+html, body { overflow-x: clip; }
+
+/* Phones: fit the real visible screen, not behind the URL bar. */
+.hero { min-height: 100svh; }
+
+/* Nav: smaller blur radius is much cheaper to repaint over the
+   animated background, and only colour/shadow animate. */
+nav,
+nav.scrolled {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+
+/* The dock is already near-opaque, so its blur did nothing visible. */
+.social-icon,
+.social-toggle {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Hero light: plain transparency instead of a blend mode,
+   so the moving layer is handled entirely by the GPU. */
+.hero-light {
+    mix-blend-mode: normal;
+    background:
+        radial-gradient(40% 30% at 30% 40%, rgba(255,248,235,.14), transparent 70%),
+        radial-gradient(35% 25% at 72% 62%, rgba(255,244,228,.10), transparent 70%);
+    will-change: transform, opacity;
+}
+
+/* Progress bar is driven by a transform from script.js. */
+.scroll-progress {
+    transform: scaleX(0);
+    will-change: transform;
+}
+
+@media (max-width: 768px) {
+
+    /* On phones, a solid nav is far cheaper than live blur. */
+    nav,
+    nav.scrolled {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(246,243,238,.96);
+    }
+
+    /* Slide the menu with a transform (GPU) instead of animating
+       `right` (which re-lays-out the page every frame). */
+    nav ul {
+        right: 0;
+        transform: translateX(calc(100% + 40px));
+        visibility: hidden;
+        transition: transform .35s ease, visibility 0s linear .35s;
+    }
+
+    nav ul.active {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform .35s ease, visibility 0s;
+    }
+
+    /* Bigger tap targets for the dock. */
+    .social-dock { right: 18px; bottom: 18px; }
+
+    /* Touch screens have no hover, so tapping the dock shows the icons. */
+    .social-dock.open .social-icon,
+    .social-dock:focus-within .social-icon {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+}
+
+/* Hover-lift effects only on devices that can hover, so taps
+   on phones don't leave cards stuck in a raised state. */
+@media (hover: none) {
+
+    .project:hover,
+    .portfolio-card:hover,
+    .button:hover,
+    .social-icon:hover,
+    .social-toggle:hover {
+        transform: none;
+    }
+
+    .portfolio-card:hover img { transform: none; }
+
 }
