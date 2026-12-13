@@ -355,7 +355,6 @@ if (finePointer) {
     const nav = document.querySelector("nav");
     const hero = document.querySelector(".hero");
     const heroContent = hero ? hero.querySelector(".hero-content") : null;
-    const progressBar = document.querySelector(".scroll-progress");
 
     let maxScroll = 1;
     let viewH = window.innerHeight;
@@ -406,14 +405,7 @@ if (finePointer) {
                 heroWasActive = false;
 
             }
-
         }
-
-        // Progress bar: a transform on its own layer, no page restyle.
-        if (progressBar) {
-            progressBar.style.transform = `scaleX(${Math.min(1, y / maxScroll).toFixed(4)})`;
-        }
-
     }
 
     function onScroll() {

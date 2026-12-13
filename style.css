@@ -1876,20 +1876,6 @@ footer { z-index: 1; }
     pointer-events: none;
 }
 
-/* Thin reading-progress line at the top edge. */
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    z-index: 2000;
-    transform-origin: 0 50%;
-    transform: scaleX(var(--scroll-progress, 0));
-    background: linear-gradient(90deg, rgba(43,40,37,.15), var(--ink));
-    pointer-events: none;
-}
-
 /* ---------- Hero ---------- */
 
 /* A soft warm light slowly moving across the photo. */
@@ -2142,12 +2128,6 @@ nav.scrolled {
         radial-gradient(40% 30% at 30% 40%, rgba(255,248,235,.14), transparent 70%),
         radial-gradient(35% 25% at 72% 62%, rgba(255,244,228,.10), transparent 70%);
     will-change: transform, opacity;
-}
-
-/* Progress bar is driven by a transform from script.js. */
-.scroll-progress {
-    transform: scaleX(0);
-    will-change: transform;
 }
 
 @media (max-width: 768px) {
